@@ -1,27 +1,22 @@
-"""Entrypoint for the printer jam bounty. Writes the excuse line to entry.txt."""
-
-from pathlib import Path
 import os
+from pathlib import Path
 
-CHOSEN_LINE = "I jammed on your resume, page one. Even I refuse to be associated with that job history."
-
-
-def find_output_folder() -> Path:
-    override = os.getenv("MAKEFUN_OUTPUT_DIR")
-    if override:
-        return Path(override)
-    system_dir = Path("/output")
-    if system_dir.is_dir():
-        return system_dir
-    return Path(__file__).resolve().parent / "output"
+ENTRY_TEXT = "I jammed on your resume, page one. Even I refuse to be associated with that job history."
 
 
-def write_entry() -> None:
-    folder = find_output_folder()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(CHOSEN_LINE + "\n", encoding="utf-8", newline="\n")
-    print(CHOSEN_LINE)
+def resolve_entry_path():
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    dir_path = Path(env_dir) if env_dir else Path(__file__).resolve().parent / "output"
+    dir_path.mkdir(parents=True, exist_ok=True)
+    return dir_path / "entry.txt"
 
 
-write_entry()
+def main():
+    """Write the entry text to entry.txt and print it."""
+    out = resolve_entry_path()
+    out.write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    print(ENTRY_TEXT)
+
+
+if __name__ == "__main__":
+    main()
