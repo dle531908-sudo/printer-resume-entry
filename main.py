@@ -1,4 +1,4 @@
-"""Entrypoint for The Funniest One-Line Excuse Your Printer Gave for Jamming Again bounty. Writes the chosen entry text to entry.txt and stdout."""
+"""Entrypoint for the printer jam excuse bounty. Writes the chosen line to entry.txt."""
 
 from pathlib import Path
 import os
