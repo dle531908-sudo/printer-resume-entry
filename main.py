@@ -1,4 +1,4 @@
-"""Entrypoint for the printer jam excuse bounty. Writes the chosen line to entry.txt."""
+"""Entrypoint for the printer jam bounty. Writes the excuse line to entry.txt."""
 
 from pathlib import Path
 import os
